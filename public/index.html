@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карточная игра</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="connection-status connected" id="connection-status">🟢 Подключено</div>
+    
+    <div id="app" class="container">
+        <!-- Экран входа -->
+        <div id="login-screen" class="screen">
+            <h1>GANG-GANG! бета</h1>
+            
+            <div class="join-section">
+                <h2>Войти в игру</h2>
+                
+                <div class="input-group">
+                    <label for="player-name">Ваше имя:</label>
+                    <input type="text" id="player-name" placeholder="Введите имя до 5 символов" maxlength="20">
+                </div>
+                
+                <div class="button-group">
+                    <button id="create-room" class="btn btn-primary">Создать новую комнату</button>
+                </div>
+                
+                <div class="divider">или</div>
+                
+                <div class="input-group">
+                    <label for="room-code">Код комнаты:</label>
+                    <input type="text" id="room-code" placeholder="Например: 1234" maxlength="6">
+                </div>
+                
+                <button id="join-room" class="btn btn-secondary">Присоединиться</button>
+            </div>
+            
+            <div id="error-message" class="error hidden"></div>
+        </div>
+
+        <!-- Экран лобби -->
+        <div id="lobby-screen" class="screen hidden">
+            <div class="lobby-header">
+                <h1>Комната: <span id="room-code-display"></span></h1>
+            </div>
+            
+            <div class="players-grid" id="players-grid">
+                <!-- Сюда будут добавляться игроки -->
+            </div>
+            
+            <div class="lobby-controls">
+                <button id="ready-button" class="btn btn-ready">Готов</button>
+                <button id="copy-room-code" class="btn btn-secondary">Копировать код комнаты</button>
+                <button id="leave-room" class="btn btn-secondary" style="background: #f56565;">Покинуть</button>
+            </div>
+            
+            <div id="game-message" class="message hidden"></div>
+        </div>
+
+        <!-- Экран игры -->
+        <div id="game-screen" class="screen hidden">
+            <div class="game-table">
+                <!-- Верхняя часть - видна всем -->
+                <div class="game-grid top-grid" id="top-grid">
+                    <!-- Сюда будет вставляться сетка 11x13 через JS -->
+                </div>
+                
+                <!-- Нижняя часть - персональная -->
+                <div class="personal-area">
+                    <div class="personal-label">Твоя область (видишь только ты)</div>
+                    <div class="game-grid bottom-grid" id="bottom-grid">
+                        <!-- Сюда будет вставляться сетка 11x2 через JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Временная кнопка для возврата (потом уберем) -->
+            <button id="back-to-lobby-from-game" class="btn btn-secondary" style="margin-top: 20px;">Вернуться в лобби</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/gameConfig.js"></script>  <!-- СНАЧАЛА gameConfig.js -->
+    <script src="js/game.js"></script>        <!-- ПОТОМ game.js -->
+</body>
+</html>
